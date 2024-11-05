@@ -1,0 +1,41 @@
+{
+	"version": "2.0.0",
+	"options": {
+		"env": {
+			"PYTHONPATH": "/workspaces/azure_storage_pathology_viewer/api/src/.python_packages/lib/site-packages"
+		}
+	},
+	"tasks": [
+		{
+			"type": "func",
+			"label": "func: host start",
+			"command": "host start",
+			"problemMatcher": "$func-python-watch",
+			"isBackground": true,
+			"options": {
+				"cwd": "${workspaceFolder}/api/src/"
+			},
+		},
+		{
+			"type": "docker-build",
+			"label": "docker-build",
+			"platform": "python",
+			"dockerBuild": {
+				"tag": "azurestoragepathologyviewer:latest",
+				"dockerfile": "${workspaceFolder}/Dockerfile",
+				"context": "${workspaceFolder}",
+				"pull": true
+			}
+		},
+		{
+			"type": "docker-run",
+			"label": "docker-run: debug",
+			"dependsOn": [
+				"docker-build"
+			],
+			"python": {
+				"file": "function_app.py"
+			}
+		}
+	]
+}
